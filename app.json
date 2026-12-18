@@ -15,7 +15,8 @@
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      },
+      "package": "com.stikombali.kostgoapp"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -23,7 +24,16 @@
     "plugins": [
       "@react-native-vector-icons/fontawesome-free-solid",
       "@react-native-vector-icons/fontawesome-free-regular",
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true,
+            "cmakeVersion": "3.31.6"
+          }
+        }
+      ]
     ]
   }
 }
