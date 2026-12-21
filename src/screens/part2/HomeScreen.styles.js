@@ -94,20 +94,4 @@ export const styles = StyleSheet.create({
     color: GREEN,
     fontSize: 13,
   },
-  homeCard: {
-    width: 220,
-    backgroundColor: 'white',
-    borderRadius: 15,
-    overflow: 'hidden',
-    marginRight: 13,
-    elevation: 3,
-    marginBottom: 5,
-  },
-  homeImage: {
-    width: '100%',
-    height: 140,
-  },
-  homeCardInfo: {
-    padding: 12,
-  },
 });

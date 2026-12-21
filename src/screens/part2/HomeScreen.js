@@ -1,11 +1,9 @@
 import React from 'react';
-import { Image, Pressable, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Pressable, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid';
 import { FILTER_ALL, KOST_TYPES } from '../../core/data/kosts';
-import useOpenKost from '../../core/hooks/useOpenKost';
 import { useApp } from '../../core/state/AppContext';
-import { formatPrice } from '../../core/utils/format';
 import { commonStyles } from '../../core/styles/common';
 import { GREEN } from '../../core/theme';
 import KostCard from '../../core/components/KostCard';
@@ -16,7 +14,6 @@ const CATEGORY_ICONS = { Putri: '👩', Putra: '👨', Campur: '🏠' };
 export default function HomeScreen() {
   const navigation = useNavigation();
   const { search, setSearch, setFilter, kosts } = useApp();
-  const openKost = useOpenKost();
 
   const goToExplore = () => navigation.navigate('Explore');
 
@@ -78,17 +75,7 @@ export default function HomeScreen() {
           </TouchableOpacity>
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-          {kosts.map(item => (
-            <TouchableOpacity key={item.id} style={styles.homeCard} onPress={() => openKost(item)}>
-              <Image source={{ uri: item.image }} style={styles.homeImage} />
-              <View style={styles.homeCardInfo}>
-                <Text style={commonStyles.kostName} numberOfLines={1}>{item.name}</Text>
-                <Text style={commonStyles.rating}>★ {item.rating}</Text>
-                <Text style={commonStyles.location} numberOfLines={1}>📍 {item.location}</Text>
-                <Text style={commonStyles.price}>{formatPrice(item.price)}</Text>
-              </View>
-            </TouchableOpacity>
-          ))}
+          {kosts.map(item => <KostCard key={item.id} item={item} variant="compact" />)}
         </ScrollView>
       </View>
 

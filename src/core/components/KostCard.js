@@ -7,34 +7,62 @@ import { commonStyles } from '../styles/common';
 import HeartIcon from './HeartIcon';
 import { styles } from './KostCard.styles';
 
-export default function KostCard({ item }) {
+// Dua bentuk kartu kost dengan isi yang sama, hanya beda tata letak:
+// - list    : gambar di kiri, ada tombol favorit (dipakai di daftar ke bawah)
+// - compact : gambar di atas, tanpa tombol favorit (dipakai di daftar geser samping)
+const VARIANTS = {
+  list: {
+    card: styles.listCard,
+    image: styles.listImage,
+    info: styles.listInfo,
+    activeOpacity: 0.85,
+    singleLine: false,
+    showFavorite: true,
+    showMonth: true,
+  },
+  compact: {
+    card: styles.compactCard,
+    image: styles.compactImage,
+    info: styles.compactInfo,
+    activeOpacity: 0.2,
+    singleLine: true,
+    showFavorite: false,
+    showMonth: false,
+  },
+};
+
+export default function KostCard({ item, variant = 'list' }) {
   const { favorites, toggleFavorite } = useApp();
   const openKost = useOpenKost();
+  const config = VARIANTS[variant] ?? VARIANTS.list;
+  const lines = config.singleLine ? 1 : undefined;
 
   return (
     <TouchableOpacity
-      style={styles.kostCard}
+      style={config.card}
       onPress={() => openKost(item)}
-      activeOpacity={0.85}
+      activeOpacity={config.activeOpacity}
     >
-      <Image source={{ uri: item.image }} style={styles.kostImage} />
-      <View style={styles.cardInfo}>
+      <Image source={{ uri: item.image }} style={config.image} />
+      <View style={config.info}>
         <View>
-          <Text style={commonStyles.kostName}>{item.name}</Text>
+          <Text style={commonStyles.kostName} numberOfLines={lines}>{item.name}</Text>
         </View>
         <Text style={commonStyles.rating}>★ {item.rating}</Text>
-        <Text style={commonStyles.location}>📍 {item.location}</Text>
+        <Text style={commonStyles.location} numberOfLines={lines}>📍 {item.location}</Text>
         <Text style={commonStyles.price}>
           {formatPrice(item.price)}
-          <Text style={styles.month}> / bulan</Text>
+          {config.showMonth && <Text style={styles.month}> / bulan</Text>}
         </Text>
       </View>
-      <TouchableOpacity
-        style={styles.favoriteButton}
-        onPress={() => toggleFavorite(item.id)}
-      >
-        <HeartIcon filled={favorites.includes(item.id)} />
-      </TouchableOpacity>
+      {config.showFavorite && (
+        <TouchableOpacity
+          style={styles.favoriteButton}
+          onPress={() => toggleFavorite(item.id)}
+        >
+          <HeartIcon filled={favorites.includes(item.id)} />
+        </TouchableOpacity>
+      )}
     </TouchableOpacity>
   );
 }

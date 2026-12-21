@@ -1,7 +1,8 @@
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
-  kostCard: {
+  // Varian list: gambar di kiri, info di kanan.
+  listCard: {
     backgroundColor: 'white',
     borderRadius: 15,
     marginBottom: 15,
@@ -10,14 +11,33 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
-  kostImage: {
+  listImage: {
     width: 110,
     height: 115,
   },
-  cardInfo: {
+  listInfo: {
     flex: 1,
     padding: 11,
   },
+
+  // Varian compact: gambar di atas, info di bawah.
+  compactCard: {
+    width: 220,
+    backgroundColor: 'white',
+    borderRadius: 15,
+    overflow: 'hidden',
+    marginRight: 13,
+    elevation: 3,
+    marginBottom: 5,
+  },
+  compactImage: {
+    width: '100%',
+    height: 140,
+  },
+  compactInfo: {
+    padding: 12,
+  },
+
   month: {
     color: '#888',
     fontSize: 10,
