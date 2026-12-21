@@ -5,6 +5,7 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
+  ActivityIndicator,
   Alert,
 } from 'react-native';
 
@@ -21,14 +22,21 @@ export default function LoginScreen() {
   const [password, setPassword] = useState('');
   const [nama, setNama] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const { users, addUser, login } = useApp();
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
+    if (loading) return;
+
     if (!email.trim() || !password.trim()) {
       Alert.alert('Perhatian', 'Email dan password wajib diisi!');
       return;
     }
+
+    setLoading(true);
+    await new Promise(resolve => setTimeout(resolve, 1000)); // Replace later
+    setLoading(false);
 
     const account = users.find(
       item =>
@@ -37,20 +45,24 @@ export default function LoginScreen() {
     );
 
     if (account) {
-      Alert.alert(
-        'Login Berhasil',
-        `Selamat datang, ${account.nama}!`,
-        [
-          {
-            text: 'Masuk',
-            onPress: () => {
-              login(account);
-              navigation.replace(
-                account.role === 'admin' ? 'AdminDashboard' : 'MainTabs'
-              );
-            },
-          },
-        ]
+      // Alert.alert(
+      //   'Login Berhasil',
+      //   `Selamat datang, ${account.nama}!`,
+      //   [
+      //     {
+      //       text: 'Masuk',
+      //       onPress: () => {
+      //         login(account);
+      //         navigation.replace(
+      //           account.role === 'admin' ? 'AdminDashboard' : 'MainTabs'
+      //         );
+      //       },
+      //     },
+      //   ]
+      // );
+      login(account);
+      navigation.replace(
+        account.role === 'admin' ? 'AdminDashboard' : 'MainTabs'
       );
     } else {
       Alert.alert(
@@ -60,7 +72,9 @@ export default function LoginScreen() {
     }
   };
 
-  const handleRegister = () => {
+  const handleRegister = async () => {
+    if (loading) return;
+
     if (!nama.trim() || !email.trim() || !password.trim()) {
       Alert.alert('Perhatian', 'Semua data wajib diisi!');
       return;
@@ -78,6 +92,10 @@ export default function LoginScreen() {
       );
       return;
     }
+
+    setLoading(true);
+    await new Promise(resolve => setTimeout(resolve, 1000)); // Replace later
+    setLoading(false);
 
     const existingUser = users.find(
       item => item.email === email.trim().toLowerCase()
@@ -187,16 +205,22 @@ export default function LoginScreen() {
         </View>
 
         <TouchableOpacity
-          style={styles.loginButton}
+          style={[styles.loginButton, loading && styles.loginButtonDisabled]}
           onPress={isRegister ? handleRegister : handleLogin}
           activeOpacity={0.8}
+          disabled={loading}
         >
-          <Text style={styles.loginButtonText}>
-            {isRegister ? 'DAFTAR SEKARANG' : 'LOGIN'}
-          </Text>
+          {loading ? (
+            <ActivityIndicator color="#FFFFFF" />
+          ) : (
+            <Text style={styles.loginButtonText}>
+              {isRegister ? 'DAFTAR SEKARANG' : 'LOGIN'}
+            </Text>
+          )}
         </TouchableOpacity>
 
         <TouchableOpacity
+          disabled={loading}
           onPress={() => {
             setIsRegister(!isRegister);
             setNama('');

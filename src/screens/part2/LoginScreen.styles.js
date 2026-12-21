@@ -99,6 +99,10 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
+  loginButtonDisabled: {
+    backgroundColor: '#A9A9A9',
+  },
+
   loginButtonText: {
     color: '#FFFFFF',
     fontSize: 16,
